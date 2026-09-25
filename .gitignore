@@ -1,33 +1,35 @@
-Node dependencies
-
+# Dependencies
 node_modules/
 
-Local environment files
+# Build output (Vercel builds its own)
+dist/
 
+# Environment
 .env
-.env.local
+.env.*
+.vercel/
 
-Logs
-
+# Logs and temporary files
 *.log
-
-OS-generated files
-
-.DS_Store
-Thumbs.db
-desktop.ini
-
-Editor / IDE files
-
-.vscode/
-.idea/
-
-Temporary files
-
 *.tmp
 *.temp
 *.bak
 
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Private planning notes
 rules/
 plan.md
-scripts/
+
+# Local tool output
+.impeccable/
+
+# Old helper, kept locally, no longer part of the build
+scripts/fetch-assets.mjs
