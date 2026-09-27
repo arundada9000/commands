@@ -1,0 +1,32 @@
+{
+  "name": "command-deck",
+  "version": "2.0.0",
+  "private": true,
+  "description": "1,946 developer commands on punch cards. Search, fill in the blanks, copy, or stack them into a script.",
+  "author": "Arun Neupane <arunneupane0000@gmail.com> (https://arundada9000.vercel.app)",
+  "homepage": "https://easycommands.vercel.app",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs --watch",
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "check": "node scripts/check-links.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "sweep": "node scripts/sweep.mjs",
+    "art": "node scripts/art.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.2",
+    "@fontsource-variable/doto": "^6.0.1",
+    "@fontsource-variable/hepta-slab": "^6.0.2",
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0"
+  }
+}
