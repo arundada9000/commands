@@ -1,67 +1,85 @@
-# Command Deck: Developer Knowledge Engine
+# Command Deck
 
-A single-file developer command reference and authoritative technical guides platform that federates nine tool collections into one searchable, copy-ready iOS HIG interface. Opens straight from disk, works fully offline, and installs as a Progressive Web App (PWA).
+1,946 developer commands and keyboard shortcuts, one to a card. Search in plain words, fill in the blanks, copy, and get back to work.
 
-## Features
+**[Open Command Deck](https://easycommands.vercel.app)**
 
-- **1,946 commands across 9 tool sets**: Windows, macOS, Linux, Git, npm, pnpm, VS Code, Next.js, DaVinci Resolve.
-- **10 In-Depth Technical Guides (SEO / AEO / GEO)**: Deep-dive playbooks and cheat sheets covering Git rebasing, macOS terminal ergonomics, Linux server hardening with systemd, Next.js 15 App Router caching, pnpm monorepos, VS Code keyboard navigation, PowerShell automation, DaVinci Resolve color grading, offline-first PWA architecture, and Generative Engine Optimization.
-- **AEO and GEO Structured Data**: Every article includes concise Direct Answer TL;DR boxes, structured FAQs, and Schema.org JSON-LD graph metadata (`TechArticle`, `BlogPosting`, `FAQPage`, `Person`, `SoftwareApplication`).
-- **Interactive Data and API Explorer**: Live client-side simulation of REST API endpoints (`/api/commands`, `/api/blogs`, `/api/tools`, `/api/stats`), GraphQL schema queries, and tRPC type-safe procedure routers.
-- **Spotlight Search**:
-  - `@git` filters to a specific toolset
-  - `#setup` filters by tag
-  - `"exact phrase"` forces contiguous matching
-- **Inline Placeholder Filling**: Commands with `<placeholder>` arguments render editable fields, allowing immediate copying of filled values.
-- **Tactile Gestures and Microinteractions**: Double-click to copy, swipe-to-copy, custom iOS frosted glass context menu on right-click or long-press.
-- **4 Themes**: Daylight (iOS light), Graphite (Space Gray dark), Night Shift (amber glow dark), and Auto (OS-synchronized).
-- **Settings Sheet** (`Mod+,`): Dense layout toggle, sound effects, tactile haptics, and data reset.
-- **Progressive Web App (PWA)**: Complete offline caching via `sw.js`, `manifest.webmanifest`, standalone launch mode, and home screen install banner.
-- **Live Nepal Time Statusline**: Status bar with live ticking clock (UTC+5:45 NPT) and author watermark.
-- **Console Easter Eggs**: Open DevTools and type `help`, `whoami`, `neofetch`, `github`, `hire`, `secret`, `api`, or `cls`.
+![Searching for git status. The query is punched into a large card above the results.](public/screens/wide-home.png)
 
-## Getting Started
+Before screens, a program was a stack of punched cards with one instruction on each. People called it a deck. Here every command is a card too, and the holes really do spell it, in the code IBM card machines used.
 
-1. Open `index.html` directly in any modern web browser (Chrome, Safari, Edge, Firefox).
-2. It works instantly offline with zero server requirements, zero npm dependencies, and zero build step at runtime.
+## What it does
 
-## Development Pipeline
+- **Search by what you want to do.** "undo commit" finds `git reset --soft`. Narrow with `@git` or `#network`.
+- **Fill in the blanks.** Type the branch name straight on the card and copy the finished line.
+- **Translate.** 36 everyday tasks side by side for Linux, macOS, Command Prompt and PowerShell.
+- **Build jobs.** Stack cards, put them in order and save a bash or PowerShell script that asks for the blanks.
+- **Practise.** A two-minute drill with three modes and a new set every day.
+- **Know the risk.** Cards that can lose work, or no longer work, say so.
+- **Use it anywhere.** It installs as an app, works offline, and has swipe, press and hold, right click and full keyboard control.
+
+There are no accounts, no analytics and no cookies. Stars, jobs and scores stay in your browser.
+
+| Build a script | Night shift |
+| --- | --- |
+| ![Three Git cards on the left and the PowerShell script they make on the right](public/screens/wide-job.png) | ![The Git deck in the dark theme](public/screens/wide-night.png) |
+
+| Phone | Drill | Blog |
+| --- | --- | --- |
+| ![Search results on a phone](public/screens/phone-home.png) | ![A drill question on a phone](public/screens/phone-drill.png) | ![A blog post laid out like a printout](public/screens/phone-blog.png) |
+
+## The decks
+
+| Deck | Cards | Deck | Cards |
+| --- | --- | --- | --- |
+| [Windows](https://easycommands.vercel.app/windows-commands) | 257 | [pnpm](https://easycommands.vercel.app/pnpm-commands) | 198 |
+| [macOS](https://easycommands.vercel.app/macos-commands) | 324 | [VS Code](https://easycommands.vercel.app/vscode-shortcuts) | 259 |
+| [Linux](https://easycommands.vercel.app/linux-commands) | 290 | [Next.js](https://easycommands.vercel.app/nextjs-commands) | 125 |
+| [Git](https://easycommands.vercel.app/git-commands) | 280 | [DaVinci Resolve](https://easycommands.vercel.app/davinci-resolve-shortcuts) | 147 |
+| [npm](https://easycommands.vercel.app/npm-packages) | 66 | | |
+
+## Run it yourself
+
+You need Node 20 or newer.
 
 ```bash
-# Build standalone index.html with federated datasets, assets, and guides
-node scripts/build.mjs
-
-# Run full test suite (11 test suites covering schema, compression, APIs, and strict rules)
-node tests/validate.mjs
+npm install
+npm run dev
 ```
 
-## Project Structure
+Then open http://localhost:4173. The site rebuilds when you save a file. Reload the page to see the change.
 
-```
-commands/                 Upstream JSON collections (9 tool sets, read only)
-data/blogs.json           10 comprehensive technical guides for SEO, AEO, and GEO
-manifest.webmanifest      Web App Manifest for standalone PWA installation
-sw.js                     Service worker with offline caching strategy
-sitemap.xml               Search engine sitemap with tool and article URLs
-robots.txt                Search engine crawl directives
-scripts/core.mjs          Core data pipeline, compression, scoring, and API simulation
-scripts/build.mjs         Build pipeline compiling assets, commands, and guides
-tests/validate.mjs        Validation test suite
-src/index.template.html   Source application template
-rules/tracker.md          Project progress and decisions tracker
-plan.md                   Master architecture and build plan
-LICENSE                   Proprietary license
-```
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Writes the whole site to `dist/` |
+| `npm test` | Builds, then checks the data, search, scripts and every page |
+| `npm run check` | Follows every internal link and anchor. Add `-- --web` for outside links |
+| `npm run smoke` | Uses the site in Chrome the way a person would, offline included |
+| `npm run sweep` | Looks for accessibility problems and sideways scrolling in 119 views |
+| `npm run art` | Redraws the icons and share images |
 
-## Author and Developer Attribution
+The last three need Chrome or Edge. Set `CHROME_PATH` if yours is somewhere unusual.
 
-- **Developer**: Arun Neupane (arundada9000)
-- **Role**: CTO and Lead Architect at Sajilo Digital Pvt. Ltd.
-- **Location**: Butwal, Lumbini, Nepal (UTC+5:45)
-- **Portfolio**: https://arunneupane.vercel.app
-- **GitHub**: https://github.com/arundada9000
+## How it is built
+
+Plain HTML, CSS and JavaScript, with no framework. One script turns the nine files in `commands/` and the posts in `content/blog/` into 44 static pages.
+
+- [Architecture](docs/ARCHITECTURE.md): how the pieces fit
+- [Design](docs/DESIGN.md): the card idea, colours, type, motion and wording
+- [Writing posts](docs/WRITING.md): how to add a blog post
+- [Deploying](docs/DEPLOYING.md): hosting, headers and search engines
+- [Changelog](CHANGELOG.md)
+
+## Found a mistake?
+
+[Open an issue](https://github.com/arundada9000/commands/issues/new/choose). Wrong or outdated commands are the most useful reports. [Contributing](CONTRIBUTING.md) explains what helps.
+
+## About the developer
+
+Designed and built by **Arun Neupane**, a frontend developer and UI/UX designer in Kathmandu, Nepal. He is a co-founder of Grooma and YourSarathi.
+
+[Portfolio](https://arundada9000.vercel.app) · [GitHub](https://github.com/arundada9000) · [LinkedIn](https://www.linkedin.com/in/arundada9000) · [Email](mailto:arunneupane0000@gmail.com) · [More about him](https://easycommands.vercel.app/developer)
 
 ## License
 
-Proprietary License. Copyright (c) 2026 Arun Neupane. All rights reserved.
-Everything in this repository is licensed exclusively to Arun Neupane.
+Copyright 2026 Arun Neupane. All rights reserved. The code is public so you can read it, but you need written permission to use it. See [LICENSE](LICENSE). The fonts have their own open license, listed in [public/fonts](public/fonts/README.md).
