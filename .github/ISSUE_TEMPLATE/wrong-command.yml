@@ -1,0 +1,19 @@
+name: Wrong or outdated command
+description: A card is incorrect, no longer works or needs a warning
+title: "Wrong command: "
+labels: [data]
+body:
+  - type: input
+    id: command
+    attributes: { label: Which command?, placeholder: git stash pop }
+    validations: { required: true }
+  - type: input
+    id: system
+    attributes: { label: Your system and version, placeholder: "Windows 11, Git 2.50" }
+  - type: textarea
+    id: problem
+    attributes: { label: What is wrong? }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Link to the official docs, description: Optional but very helpful }

@@ -1,0 +1,16 @@
+name: Something is broken
+description: The site does not do what it should
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Include the page address and what you expected }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can I repeat it? }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and device, placeholder: "Safari on iPhone 15" }

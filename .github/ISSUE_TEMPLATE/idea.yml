@@ -1,0 +1,12 @@
+name: Idea
+description: Something that would make the deck more useful
+title: "Idea: "
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: What are you trying to do? }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: What would help? }
