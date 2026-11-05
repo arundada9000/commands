@@ -21,7 +21,7 @@ const deck = loadDeck(), posts = loadPosts();
 /* Scripts and styles */
 const js = join(ROOT, "src/js"), target = ["es2022", "safari16"];
 await esbuild({ entryPoints: ["boot", "core", "deck", "job", "drill", "extra"].map((n) => join(js, n + ".js")), bundle: true, minify: true, format: "iife", target, outdir: OUT, legalComments: "none" });
-const css = ["base", "deck", "overlay", "pages"].map((n) => readFileSync(join(ROOT, `src/css/${n}.css`), "utf8")).join("\n");
+const css = ["base", "deck", "overlay", "pages", "motion"].map((n) => readFileSync(join(ROOT, `src/css/${n}.css`), "utf8")).join("\n");
 put("site.css", (await transform(css, { loader: "css", minify: true, target })).code);
 put("deck-data.js", "window.CD_DATA=" + JSON.stringify(pack(deck)) + ";");
 

@@ -50,5 +50,6 @@ export const icons = {
   home: I('<path d="M4 11l8-7 8 7v9H4z"/><path class="f" d="M10.8 14h2.4v6h-2.4z"/>'),
   sound: I('<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9v6M20 7v10"/>'),
 };
+for (const k in icons) icons[k] = icons[k].replace('class="i"', `class="i i-${k}"`);
 
 export const logo = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><path class="logo-b" d="M14 3h27a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V14z"/><path class="logo-h" d="M12 15h5v7h-5zM18.500 20.500h5v7h-5zM12 26h5v7h-5zM27 29h10v5H27z"/></svg>`;

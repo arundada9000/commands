@@ -7,8 +7,9 @@ export function reader() {
   return `<svg class="reader" viewBox="0 0 640 330" role="img" aria-label="A card reader pulling command cards from its hopper, reading them and stacking them on the other side">
 <path class="m-shadow" d="M40 306h560v8H40z"/>
 <g class="hopper">${[0, 1, 2, 3, 4, 5].map((n) => `<path fill="var(--s${n})" d="M${82 + n * 2} ${92 - n * 9}h118v62H${72 + n * 2}v-52z"/>`).join("")}</g>
+<g class="pile">${[0, 1, 2, 3, 4].map((n) => `<path style="--n:${n}" fill="var(--s${[3, 2, 4][n % 3]})" d="M${458 + (n % 2) * 4} ${96 - n * 8}h118v66H${448 + (n % 2) * 4}v-56z"/>`).join("")}</g>
 ${mini("git push", "var(--s3)", 72, 100, "feed f1")}${mini("ls -la", "var(--s2)", 72, 100, "feed f2")}${mini("npm run dev", "var(--s4)", 72, 100, "feed f3")}
-<path class="m-body" d="M30 152h580v118a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z"/>
+<g class="m-machine"><path class="m-body" d="M30 152h580v118a12 12 0 0 1-12 12H42a12 12 0 0 1-12-12z"/>
 <path class="m-top" d="M30 152h580v20H30z"/>
 <path class="m-head" d="M262 62h116a8 8 0 0 1 8 8v92H254V70a8 8 0 0 1 8-8z"/>
 <path class="m-glass" d="M272 78h96v44h-96z"/>
@@ -16,7 +17,7 @@ ${mini("git push", "var(--s3)", 72, 100, "feed f1")}${mini("ls -la", "var(--s2)"
 <g class="lamps">${[0, 1, 2, 3, 4, 5].map((n) => `<path style="--n:${n}" d="M${64 + n * 24} 196h14v14H${64 + n * 24}z"/>`).join("")}</g>
 <g class="keys"><path class="k-go" d="M478 192h50v24h-50z"/><path class="k-stop" d="M540 192h40v24h-40z"/></g>
 <text class="m-name" x="64" y="250">COMMAND DECK</text>
-<path class="m-legs" d="M70 282h40v24H70zM530 282h40v24h-40z"/>
+</g><path class="m-legs" d="M70 282h40v24H70zM530 282h40v24h-40z"/>
 </svg>`;
 }
 
@@ -31,12 +32,12 @@ export const unplugged = `<svg class="jam unplug" viewBox="0 0 520 300" role="im
 
 /* The developer's desk at night, for the developer page. */
 export const desk = `<svg class="desk" viewBox="0 0 640 360" role="img" aria-label="A desk by a window at night. A lamp is on, cards are stacked beside a screen, and hills show outside under a moon">
-<path class="d-wall" d="M0 0h640v360H0z"/><path class="d-sky" d="M330 36h250v170H330z"/><path class="d-moon" d="M526 76a20 20 0 1 1-24-24 16 16 0 0 0 24 24z"/>
+<path class="d-wall" d="M0 0h640v360H0z"/><path class="d-sky" d="M330 36h250v170H330z"/><svg x="330" y="36" width="250" height="170" viewBox="330 36 250 170"><g class="d-par" style="--z:8"><circle class="d-sun" cx="512" cy="74" r="18"/><path class="d-moon" d="M526 76a20 20 0 1 1-24-24 16 16 0 0 0 24 24z"/>
 <g class="d-stars">${[[360, 62], [392, 92], [424, 56], [452, 84], [548, 118], [470, 52], [372, 118]].map(([x, y], n) => `<path style="--n:${n}" d="M${x} ${y}h3v3h-3z"/>`).join("")}</g>
-<path class="d-hill2" d="M330 170l50-44 38 30 52-66 46 54 30-22 34 34v50H330z"/><path class="d-snow" d="M452 112l18-22 17 20-9 6-8-8-10 10z"/><path class="d-hill" d="M330 186l60-22 60 18 64-24 66 26v22H330z"/>
+<path class="d-shoot" d="M350 50l150 66"/></g><g class="d-par" style="--z:-10"><path class="d-hill2" d="M310 174l70-48 38 30 52-66 46 54 30-22 54 34v70H310z"/><path class="d-snow" d="M452 112l18-22 17 20-9 6-8-8-10 10z"/></g><g class="d-par" style="--z:-20"><path class="d-hill" d="M310 186l80-22 60 18 64-24 90 26v42H310z"/></g></svg>
 <path class="d-frame" d="M330 36h250v170H330zM455 36v170M330 120h250"/>
 <path class="d-top" d="M0 286h640v14H0z"/><path class="d-front" d="M0 300h640v60H0z"/>
 <path class="d-screen" d="M180 168h190a8 8 0 0 1 8 8v92H172v-92a8 8 0 0 1 8-8zM254 268h42v18h-42z"/><path class="d-glass" d="M182 178h186v80H182z"/>
-<g class="d-code"><path style="--n:0" d="M194 192h60v5h-60z"/><path style="--n:1" d="M194 205h104v5H194z"/><path style="--n:2" d="M206 218h72v5h-72z"/><path style="--n:3" d="M206 231h120v5H206z"/><path style="--n:4" d="M194 244h40v5h-40z"/></g>
+<g class="d-code"><path style="--n:0" d="M194 192h60v5h-60z"/><path style="--n:1" d="M194 205h104v5H194z"/><path style="--n:2" d="M206 218h72v5h-72z"/><path style="--n:3" d="M206 231h120v5H206z"/><path style="--n:4" d="M194 244h40v5h-40z"/></g><path class="d-caret" d="M240 243h5v8h-5z"/>
 <path class="d-beam" d="M78 150l-58 136h170z"/><path class="d-lamp" d="M96 286h-44v-7h18l-6-96 34-46 7 5-31 44 6 93h16zM84 122l46 20-10 22-56-25z"/>
-${[0, 1, 2, 3, 4, 5, 6].map((n) => `<path fill="var(--s${n % 6})" d="M${430 + (n % 3) * 3} ${276 - n * 9}h130v8h-130z"/>`).join("")}<path class="d-cup" d="M588 254h30v32h-30zM618 262h9v14h-9"/><path class="d-steam" d="M596 246c-5-9 5-11 0-20M609 246c-5-9 5-11 0-20"/></svg>`;
+<g class="d-cards">${[0, 1, 2, 3, 4, 5, 6].map((n) => `<path style="--n:${n}" fill="var(--s${n % 6})" d="M${430 + (n % 3) * 3} ${277 - n * 9}h130v8h-130z"/>`).join("")}</g><path class="d-cup" d="M588 254h30v32h-30zM618 262h9v14h-9"/><path class="d-steam" d="M596 246c-5-9 5-11 0-20M609 246c-5-9 5-11 0-20"/></svg>`;
