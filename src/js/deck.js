@@ -24,7 +24,7 @@ async function copy(card, el) {
   const ok = await CD.copyText(line(card));
   if (!ok) return CD.toast("Copying was blocked by your browser");
   const it = CD.item(card.dataset.id); CD.remember(it.id); feel("read");
-  card.classList.remove("read"); void card.offsetWidth; card.classList.add("read"); setTimeout(() => card.classList.remove("read"), 600);
+  CD.done($(".b-copy", card)); card.classList.remove("read"); void card.offsetWidth; card.classList.add("read"); setTimeout(() => card.classList.remove("read"), 600);
   const b = $(".b-copy", card); if (b) { b.innerHTML = icons.check + "<span>Copied</span>"; clearTimeout(b._t); b._t = setTimeout(() => (b.innerHTML = icons.copy + "<span>Copy</span>"), 1500); const r = b.getBoundingClientRect(); CD.chads(r.left + 20, r.top, colour(card), 12); }
   const d = it.notes.find((n) => n[0] === "danger"); CD.toast(d ? "Copied. Careful: " + d[1] : "Copied");
 }
@@ -96,9 +96,11 @@ function run({ keep } = {}) {
   $(".empty")?.remove(); if (!r.length) blank(); chips(); if (!keep) at = -1;
 }
 const filtered = () => f.q.trim() || f.tool !== page || f.only || f.groups.size || f.level || f.blanks || f.sort !== "deck";
+/* A card tips up into place once, the first time it scrolls into view from below. */
+const tip = new IntersectionObserver((es) => es.forEach(({ isIntersecting: on, target: e, boundingClientRect: r }) => { if (!on) return; tip.unobserve(e); if (!CD.still() && !e.classList.contains("deal") && r.top > innerHeight * .55) e.animate([{ opacity: .2, transform: "translateY(46px) rotate(2.2deg) scale(.95)" }, { opacity: 1, transform: "none" }], { duration: 480, easing: "cubic-bezier(.16,1,.3,1)" }); }));
 function deal(n = STEP) {
   const t = document.createElement("template"); t.innerHTML = list.slice(shown, shown + n).map((i) => cardHtml(i, total[i.tool])).join("");
-  const c = [...t.content.children]; if (!CD.still()) c.slice(0, 14).forEach((x, k) => { x.classList.add("deal"); x.style.setProperty("--k", k); x.addEventListener("animationend", () => x.classList.remove("deal"), { once: true }); });
+  const c = [...t.content.children]; c.forEach((x) => tip.observe(x)); if (!CD.still()) c.slice(0, 14).forEach((x, k) => { x.classList.add("deal"); x.style.setProperty("--k", k); x.addEventListener("animationend", () => x.classList.remove("deal"), { once: true }); });
   if (f.q.trim()) c.forEach((x) => { const p = $(".card-b p", x), h = $("h3", x); p.innerHTML = CD.hi(p.textContent, f.q); if (h) h.innerHTML = CD.hi(h.textContent, f.q); });
   grid.append(...c); dress(grid); shown += c.length; more.hidden = shown >= list.length; const l = $("small", more); if (l) l.textContent = `${shown} of ${list.length.toLocaleString("en-US")}`;
 }

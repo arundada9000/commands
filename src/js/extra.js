@@ -8,7 +8,7 @@ if (page === "translate") {
   const filter = () => { const q = inp.value.toLowerCase().trim().split(/\s+/).filter(Boolean); let n = 0; rows.forEach((r) => { const ok = q.every((w) => r.textContent.toLowerCase().includes(w)); r.hidden = !ok; n += ok; }); $$("[data-tgroup]").forEach((g) => (g.hidden = !$(".tr-row:not([hidden])", g))); none.hidden = n > 0; $("[data-tcount]").textContent = n + (n === 1 ? " task" : " tasks"); };
   const mark = () => { $$("[data-sh]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.sh === me)); $$(".tr-c").forEach((c) => c.classList.toggle("me", +c.dataset.c === me)); };
   inp.addEventListener("input", () => { feel("punch"); filter(); });
-  document.addEventListener("click", async (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.sh) { me = me === +b.dataset.sh ? -1 : +b.dataset.sh; store.set("shell", me); mark(); feel("slide"); } if (b.matches(".tr-c") && (await CD.copyText($("code", b).textContent))) { feel("read"); const r = b.getBoundingClientRect(); CD.chads(r.left + 30, r.top, "#ffb31a", 10); CD.toast("Copied"); } });
+  document.addEventListener("click", async (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.sh) { me = me === +b.dataset.sh ? -1 : +b.dataset.sh; store.set("shell", me); mark(); feel("slide"); } if (b.matches(".tr-c") && (await CD.copyText($("code", b).textContent))) { feel("read"); b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); const r = b.getBoundingClientRect(); CD.chads(r.left + 30, r.top, "#ffb31a", 10); CD.toast("Copied"); } });
   const q = new URLSearchParams(location.search).get("q"); if (q) inp.value = q; filter(); mark();
   addEventListener("keydown", (e) => { if (e.key === "/" && !e.target.closest("input")) { e.preventDefault(); e.stopImmediatePropagation(); inp.focus(); } }, true);
 }
@@ -22,8 +22,8 @@ if (page === "api") {
 if (page === "404") {
   const p = decodeURIComponent(location.pathname).slice(0, 80), el = $("[data-path]"); el.textContent = p;
   const svg = $(".jam"); let n = 0;
-  svg.style.cursor = "pointer"; svg.addEventListener("click", () => { n++; feel("bad"); svg.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 160 }); if (n === 3) { svg.classList.add("fixed"); feel("read"); CD.toast("Jam cleared. The page is still missing, though."); $(".m-name", svg).textContent = "READY"; } });
+  svg.style.cursor = "pointer"; svg.addEventListener("click", () => { n++; feel("bad"); svg.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 160 }); if (n === 3) { svg.classList.remove("on"); svg.classList.add("fixed"); feel("read"); CD.toast("Jam cleared. The page is still missing, though."); $(".m-name", svg).textContent = "READY"; } });
   CD.load().then(() => { const w = p.replace(/[^a-z0-9]+/gi, " ").trim(); const r = w ? CD.search(w).slice(0, 4) : []; if (r.length) $("[data-sug]").innerHTML = `<p class="rows-t">Were you after one of these?</p><div class="rows" style="background:var(--sheet);text-align:left">${r.map((i) => `<a href="/${CD.tools().find((t) => t.id === i.tool).page}#${i.id}"><span class="g"><code>${esc(i.command)}</code><small>${esc(i.description)}</small></span></a>`).join("")}</div>`; }).catch(() => {});
 }
-if (page === "offline") { addEventListener("online", () => location.reload()); }
+if (page === "offline") { addEventListener("online", () => { const s = $(".unplug"); s.classList.add("linked"); $(".m-name", s).textContent = "CONNECTED"; feel("good"); setTimeout(() => location.reload(), 1100); }); }
 if (page === "500") $("[data-retry]").onclick = () => location.reload();

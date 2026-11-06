@@ -2,6 +2,7 @@
 import * as L from "./lib.js";
 import * as O from "./overlay.js";
 import { search as find } from "./search.js";
+import { motion, done, flip } from "./motion.js";
 import { unpack } from "../data-unpack.mjs";
 const { $, $$, html, ROOT, store, set, saveSet, feel, esc, icons, go, isFile } = L;
 
@@ -29,7 +30,7 @@ CD.addStep = (cmd, note, tool, from) => {
   if (from) fly(from);
   O.toast(`Added to your job. ${j.steps.length} ${j.steps.length === 1 ? "card" : "cards"}.`, "Open job", () => go("job"));
 };
-function count() { const n = jobs.get().steps.length; $$("[data-jobcount]").forEach((b) => { b.hidden = !n; b.textContent = n; }); }
+function count() { const n = jobs.get().steps.length; $$("[data-jobcount]").forEach((b) => { b.hidden = !n; if (b.textContent !== String(n)) { b.textContent = n; b.classList.remove("badge-bump"); void b.offsetWidth; b.classList.add("badge-bump"); } }); }
 function fly(el) {
   if (L.still()) return;
   const t = $$('.tabs a[href$="job"],.nav a[href$="job"],.tabs a[href$="job.html"],.nav a[href$="job.html"]').find((x) => x.offsetParent); if (!t) return;
@@ -51,7 +52,7 @@ function paint() {
 }
 if (!store.get("set")) { try { const o = JSON.parse(localStorage.getItem("cd.deck.settings") || "{}"); set.theme = { daylight: "day", graphite: "graphite", night: "night", nightshift: "night" }[o.theme] || "auto"; if (o.sound) set.sound = true; } catch { /* nothing saved */ } }
 dark.addEventListener("change", paint);
-const swap = (fn) => (document.startViewTransition && !L.still() ? document.startViewTransition(fn) : fn());
+const swap = (fn) => { if (!document.startViewTransition || L.still()) return fn(); html.classList.add("vt-theme"); document.startViewTransition(fn).finished.finally(() => html.classList.remove("vt-theme")); };
 const setTheme = (t) => { saveSet({ theme: t }); swap(paint); feel("slide"); };
 
 /* ---- Settings ---- */
@@ -187,8 +188,8 @@ if (fine) {
 
 /* ---- Scrolling: reveal, back to top, hide the bottom bar while reading ---- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: .08 });
-CD.reveal = (r = document) => $$("[data-in],[data-draw],.reader,[data-print]", r).forEach((e) => io.observe(e));
-CD.reveal();
+CD.reveal = (r = document) => $$("[data-in],[data-draw],[data-print]", r).forEach((e) => io.observe(e));
+CD.reveal(); motion(io); CD.done = done; CD.flip = flip;
 const rew = $("[data-rewind]"), tabs = $(".tabs"); let ly = scrollY, tick;
 function onScroll() { tick = 0; const y = scrollY, m = html.scrollHeight - innerHeight, p = m > 0 ? Math.min(1, y / m) : 0; rew.style.setProperty("--p", p.toFixed(3)); rew.dataset.n = Math.ceil(p * 5); rew.classList.toggle("on", y > 500); if (Math.abs(y - ly) > 8) { tabs.classList.toggle("away", y > ly && y > 300 && m - y > 120); ly = y; } }
 addEventListener("scroll", () => (tick ||= requestAnimationFrame(onScroll)), { passive: true }); onScroll();
@@ -205,7 +206,7 @@ document.addEventListener("click", (e) => {
   else if (t.matches("[data-intro]")) intro();
   else if (t.matches("[data-keys]")) keys();
   else if (t.matches("[data-tools]")) { const r = t.getBoundingClientRect(); t.setAttribute("aria-expanded", "true"); O.menu(toolItems(), r.left, r.bottom + 8); const mo = setInterval(() => { if (!$(".menu.on")) { t.setAttribute("aria-expanded", "false"); clearInterval(mo); } }, 200); }
-  else if (t.matches("[data-copy]")) { const c = t.dataset.copy || $("code", t.parentElement).innerText; L.copyText(c).then((ok) => { feel(ok ? "read" : "bad"); O.toast(ok ? "Copied" : "Copying was blocked by your browser"); const r = t.getBoundingClientRect(); ok && L.chads(r.left + r.width / 2, r.top, "#ffb31a", 8); }); }
+  else if (t.matches("[data-copy]")) { const c = t.dataset.copy || $("code", t.parentElement).innerText; L.copyText(c).then((ok) => { feel(ok ? "read" : "bad"); O.toast(ok ? "Copied" : "Copying was blocked by your browser"); ok && done(t); const r = t.getBoundingClientRect(); ok && L.chads(r.left + r.width / 2, r.top, "#ffb31a", 8); }); }
   else if (t.matches("[data-share]")) share(document.title.split(" | ")[0], location.href.split("#")[0]);
   else if (t.matches("summary")) { const d = t.parentElement, b = $(".fold-b", d); if (!b || L.still()) return; e.preventDefault(); feel("slide"); if (d.open) { const a = b.animate([{ height: b.offsetHeight + "px" }, { height: 0 }], { duration: 240, easing: "ease-out" }); a.onfinish = () => (d.open = false); } else { d.open = true; b.animate([{ height: 0 }, { height: b.offsetHeight + "px" }], { duration: 300, easing: "cubic-bezier(.16,1,.3,1)" }); } }
   /* Opened from disk, pretty addresses need their real file names. */

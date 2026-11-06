@@ -18,6 +18,9 @@ export { cardHtml } from "./card.mjs";
 
 const NAV = [["index", "Deck", "deck"], ["translate", "Translate", "swap"], ["job", "Job", "job"], ["drill", "Drill", "drill"], ["blog/index", "Blog", "blog"], ["help", "Help", "help"]];
 
+/* Each word of a headline gets its own slot, so it can rise into place. */
+const words = (t) => { let n = 0; return t.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag) => tag || `<span class="w"><span style="--i:${n++}">${m}</span></span>`); };
+
 export function page(p) {
   const depth = p.path.split("/").length - 1;
   const R = p.absolute ? "/" : depth ? "../".repeat(depth) : "./";
@@ -29,7 +32,7 @@ export function page(p) {
   const graph = [siteLd, personLd, ...(p.ld || [])];
   if (crumbs.length) graph.push({ "@type": "BreadcrumbList", itemListElement: [["Deck", "/"], ...crumbs].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + u })) });
   const title = p.path === "index" ? p.title : `${p.title} | ${SITE.name}`;
-  const body = typeof p.body === "function" ? p.body({ R, L }) : p.body;
+  const body = (typeof p.body === "function" ? p.body({ R, L }) : p.body).replace(/(<h1(?![^>]*class="sr")[^>]*>)([\s\S]*?)(<\/h1>)/, (_, a, t, z) => a + words(t) + z);
   const on = (to) => (p.path === to || (to === "blog/index" && p.path.startsWith("blog/")) || (to === "index" && p.tool) ? ' aria-current="page"' : "");
   return `<!doctype html>
 <html lang="en" data-theme="day" data-root="${R}" data-page="${p.kind || p.path}"${p.tool ? ` data-tool="${p.tool}"` : ""}>
