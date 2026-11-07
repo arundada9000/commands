@@ -31,7 +31,8 @@ export function page(p) {
   const crumbs = p.crumbs || (p.path === "index" ? [] : [[p.short || p.title, clean]]);
   const graph = [siteLd, personLd, ...(p.ld || [])];
   if (crumbs.length) graph.push({ "@type": "BreadcrumbList", itemListElement: [["Deck", "/"], ...crumbs].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE.url + u })) });
-  const title = p.path === "index" ? p.title : `${p.title} | ${SITE.name}`;
+  /* Search results cut a title near 60 letters, so a long one goes without the site name. */
+  const full = `${p.title} | ${SITE.name}`, title = p.path === "index" || full.length > 60 ? p.title : full;
   const body = (typeof p.body === "function" ? p.body({ R, L }) : p.body).replace(/(<h1(?![^>]*class="sr")[^>]*>)([\s\S]*?)(<\/h1>)/, (_, a, t, z) => a + words(t) + z);
   const on = (to) => (p.path === to || (to === "blog/index" && p.path.startsWith("blog/")) || (to === "index" && p.tool) ? ' aria-current="page"' : "");
   return `<!doctype html>
