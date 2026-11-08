@@ -14,6 +14,7 @@ Command Deck was rebuilt around what its name means: a stack of punch cards.
 - Notes on cards that can lose work, no longer work or are not in the official docs
 - Swipe, press and hold, right click and full keyboard control
 - Day shift, Night shift, Graphite and Blueprint themes, five backgrounds, sounds and vibration
+- Illustrations that draw themselves and react, cards that arrive as you scroll, and small movements on every control
 - Backup and restore for stars, jobs, scores and settings
 - Installs as an app, works offline and tells you when a newer version is ready
 

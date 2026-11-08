@@ -41,6 +41,14 @@ One grid, 1136 pixels wide. Touch targets are at least 44 pixels. Sheets rise fr
 
 Things move like cards: they drop, slide, riffle and feed. Short feedback takes 150 to 300 ms, and large moves stay under a second. Sounds are made in code and are off until someone turns them on. With reduced motion set in the system or in Settings, all of it stops.
 
+The movement lives in `src/css/motion.css` and `src/js/motion.js`.
+
+- **Illustrations react.** The reader feeds faster as you scroll, and its green and red keys work. The jam crumples in front of you. The unplugged cable connects when you are back online. The desk shows day or night as it is in Kathmandu, and its lamp has a switch.
+- **Drawings are inked first.** Each one draws its outline once, then the colour comes in.
+- **Scrolling.** Anything tied to the scroll bar uses transform and opacity only. Cards animate once as they arrive and keep nothing running after that.
+- **Loops stop off screen.** So does the paper in the hero, and it also stops when the tab is hidden.
+- **Check a slow processor.** Scrolling a tool page should stay near 60 frames a second with the processor slowed to half speed in the browser tools.
+
 ## Words
 
 - Say what happens, in the words people use. "Copied git status", not "Success".
