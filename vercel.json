@@ -22,6 +22,7 @@
   ],
   "redirects": [
     { "source": "/blogs", "destination": "/blog/", "permanent": true },
+    { "source": "/Commands", "destination": "/", "permanent": true },
     { "source": "/git", "destination": "/git-commands", "permanent": true },
     { "source": "/linux", "destination": "/linux-commands", "permanent": true },
     { "source": "/mac", "destination": "/macos-commands", "permanent": true },
