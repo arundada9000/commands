@@ -5,6 +5,7 @@ export const SITE = {
   repo: "https://github.com/arundada9000/commands",
   tagline: "Find the command. Copy it. Get back to work.",
   launched: "2026-08-15",
+  google: "y_iQncnrIS7Nycs-SFAgvF9aPPyozMkTeJhrDnmS2R0", // proves ownership in Google Search Console, keep it
 };
 
 export const AUTHOR = {

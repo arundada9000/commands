@@ -42,7 +42,7 @@ export function page(p) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.desc)}">
-${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`}
+${p.path === "index" ? `<meta name="google-site-verification" content="${SITE.google}">\n` : ""}${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">\n<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">`}
 <meta name="author" content="${AUTHOR.name}">
 <meta name="theme-color" content="#1b3a8f">
 <meta property="og:type" content="${p.article ? "article" : "website"}"><meta property="og:site_name" content="${SITE.name}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(p.title)}">
