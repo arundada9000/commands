@@ -72,7 +72,9 @@ export function menu(items, x, y, title = "") {
   if (!sheetStyle) {
     const w = el.offsetWidth, h = el.offsetHeight, l = Math.max(8, Math.min(x, innerWidth - w - 8)), t = Math.max(8, Math.min(y, innerHeight - h - 8));
     el.style.cssText = `left:${l}px;top:${t}px;transform-origin:${x - l}px ${y - t}px`;
-    const off = (e) => { if (!el.contains(e.target)) { m.close(); rm(); } }, sc = () => { m.close(); rm(); };
+    /* The page may still be gliding when the menu opens, so only a later scroll closes it. */
+    const born = performance.now(); let from = scrollY;
+    const off = (e) => { if (!el.contains(e.target)) { m.close(); rm(); } }, sc = () => { if (performance.now() - born < 350) { from = scrollY; return; } if (Math.abs(scrollY - from) > 16) { m.close(); rm(); } };
     const rm = () => { removeEventListener("pointerdown", off, true); removeEventListener("scroll", sc); };
     addEventListener("pointerdown", off, true); addEventListener("scroll", sc, { passive: true });
   }

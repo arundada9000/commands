@@ -20,6 +20,7 @@ const jobs = {
     await p.click("[data-clear]"); await wait(400); ok("show all clears", (await txt(p, "[data-count]")).includes("1,946"), await txt(p, "[data-count]"));
     await p.click("[data-filter]"); await wait(600); ok("filter sheet opens", !!(await p.$(".sheet"))); await p.keyboard.press("Escape"); await wait(600); ok("escape closes sheet", !(await p.$(".sheet.on")));
     await p.click(".card", { button: "right", offset: { x: 60, y: 110 } }); await wait(400); ok("right click menu", !!(await p.$(".menu.on"))); await p.keyboard.press("Escape"); await wait(300);
+    await p.evaluate(() => { const c = document.querySelector(".card"); scrollBy({ top: 120, behavior: "instant" }); c.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 300, clientY: 300 })); }); await wait(500); ok("menu opens while the page glides", !!(await p.$(".menu.on"))); await p.keyboard.press("Escape"); await wait(300);
     const n = (await p.$$(".card")).length; await p.click("[data-deal]"); await wait(300); ok("deal more", (await p.$$(".card")).length > n);
     await p.click(".card .star"); await wait(300); ok("star saved", (await p.evaluate(() => JSON.parse(localStorage.getItem("cd.stars")))).length === 1); await p.click('[data-only="stars"]'); await wait(300); ok("starred view has one", (await p.$$("[data-grid] .card")).length === 1);
     await p.click("[data-view]"); await wait(300); ok("list view", !!(await p.$("[data-wrap].list")));
